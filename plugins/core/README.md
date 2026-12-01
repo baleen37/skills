@@ -1,7 +1,7 @@
 # core plugin
 
 Install `core` for development tools shared by Claude Code and Codex.
-It contains 38 skills: TDD and debugging, verification, review, PR creation,
+It contains 40 skills: TDD and debugging, verification, review, PR creation,
 deployment, and independent engineering tools.
 
 ## Default workflow
@@ -13,7 +13,7 @@ deployment, and independent engineering tools.
 | --- | --- | --- |
 | Shape the idea | `GLOSSARY.md`, ADRs, prototypes, research notes | `grill-with-docs`, `grill-me`, `grilling`, `domain-modeling`, `prototype`, `research` |
 | Plan and track | map, spec, and tickets in the configured tracker (run `setup` once per repo) | `wayfinder`, `to-spec`, `to-tickets`, `triage`, `setup` |
-| Build | code | `implement`, `tdd` |
+| Build | worktree, code | `create-worktree`, `implement`, `tdd` |
 | Verify | real behavior and test evidence | `verify`, `e2e-scenario-testing`, `diagnosing-bugs` |
 | Review | findings and cleanups | `code-review`, `simplify` |
 | Deliver | PR; requested release/deployment | `create-pr` includes [PR writing](skills/create-pr/references/pr-writing.md); `ship` handles deployment |

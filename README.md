@@ -51,7 +51,7 @@ bun run sync:codex
 
 | Plugin | Purpose |
 | --- | --- |
-| `core` | TDD, debugging, verification, review, PRs, shipping, and engineering tools (38 skills) |
+| `core` | TDD, debugging, verification, review, PRs, shipping, and engineering tools (40 skills) |
 | `wiki` | Karpathy's LLM Wiki pattern for an LLM-maintained markdown knowledge base |
 
 ## Default Development Flow
