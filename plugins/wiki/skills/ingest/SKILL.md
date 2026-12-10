@@ -5,15 +5,15 @@ description: Ingest a source into the LLM wiki — summarize it, then integrate 
 
 # Ingest a source
 
-The wiki is `~/wiki/llm_wiki/`; external sources live in its `raw/` folder.
+The wiki is the `~/work-wiki/` repository: the schema is `CLAUDE.md`, sources live in `raw/`, and pages live in `wiki/`.
 
 ## Steps
 
-1. **Open the wiki.** If `~/wiki/llm_wiki/index.md` is missing, tell the user to create the wiki with
-   `wiki:init`. Read `~/wiki/llm_wiki/CLAUDE.md`: its conventions override this skill.
-2. **Place the source.** An external source (a URL, pasted text, a file outside the vault) is saved as markdown into
-   `llm_wiki/raw/`, images into `~/wiki/Attachments/`. A note already in the vault stays where it is, untouched.
-   Done when the source has a vault path.
+1. **Open the wiki.** If `~/work-wiki/wiki/index.md` is missing, tell the user to create the wiki with
+   `wiki:init`. Read `~/work-wiki/CLAUDE.md`: its conventions override this skill.
+2. **Place the source.** A source (a URL, pasted text, a file outside the wiki) is saved as markdown into
+   `~/work-wiki/raw/`, images into `~/work-wiki/raw/assets/`. A file already in `raw/` stays where it is, untouched.
+   Done when the source has a path in `raw/`.
 3. **Read and discuss.** Read the source in full (text first, then any referenced images). Share the key takeaways with
    the user and ask what to emphasize, unless the schema sets batch ingest.
 4. **Write the source page.** Create the summary page in the schema's sources category, linking the source note.

@@ -1,6 +1,6 @@
 ---
 name: init
-description: Create the LLM wiki at ~/wiki/llm_wiki inside the ~/wiki Obsidian vault.
+description: Create the LLM wiki as its own Obsidian vault and git repository at ~/work-wiki.
 disable-model-invocation: true
 ---
 
@@ -9,12 +9,11 @@ disable-model-invocation: true
 The pattern is Karpathy's LLM Wiki, kept verbatim in [`references/llm-wiki.md`](references/llm-wiki.md). Read it first:
 every choice below instantiates it.
 
-The wiki lives inside the user's existing PARA vault at `~/wiki`. Read `~/wiki/CLAUDE.md` for the vault's rules; the
-wiki follows them and leaves every vault file outside `llm_wiki/` untouched, apart from the one-line entry in step 3.
+The wiki is its own Obsidian vault and git repository at `~/work-wiki`, separate from the user's personal vault.
 
 ## Steps
 
-1. **Check.** If `~/wiki/llm_wiki/index.md` already exists, stop: the wiki is set up. Otherwise ask the user
+1. **Check.** If `~/work-wiki/wiki/index.md` already exists, stop: the wiki is set up. Otherwise ask the user
    for the wiki's domain (research topic, book, team, personal).
 2. **Agree on the schema.** Propose the default schema below, adapted to the domain, and adjust it with the user: page
    categories, frontmatter fields, ingest style (one source at a time with discussion, or batch). Done when the user
@@ -22,33 +21,31 @@ wiki follows them and leaves every vault file outside `llm_wiki/` untouched, apa
 3. **Scaffold.** Create:
 
    ```text
-   ~/wiki/llm_wiki/
+   ~/work-wiki/
      CLAUDE.md        # the schema: single source of truth for every wiki skill
-     index.md         # catalog: one line per page, grouped by category
-     log.md           # append-only timeline
-     raw/             # immutable external sources (articles, papers, transcripts)
+     raw/             # immutable sources (articles, papers, transcripts, threads)
+     raw/assets/      # images that belong to raw sources
+     wiki/index.md    # catalog: one line per page, grouped by category
+     wiki/log.md      # append-only timeline
    ```
 
-   If the repository structure list in `~/wiki/CLAUDE.md` lacks `llm_wiki/`, add one entry in its style: the folder is
-   the LLM-maintained wiki, and agents working there follow `llm_wiki/CLAUDE.md`. Done when every path above exists and
-   the vault lists the folder.
+   Run `git init` if `~/work-wiki` is not a repository yet. Done when every path above exists.
 
 4. **Log it.** Append `## [YYYY-MM-DD] init | <wiki title>` to `log.md`, then tell the user the next move: run
-   `wiki:ingest` with a URL, a file, or one of their vault notes.
+   `wiki:ingest` with a URL, a file, or pasted text.
 
 ## Default schema for `CLAUDE.md`
 
 Write these sections, filled in for the domain:
 
 - **Purpose**: what the wiki tracks and for whom.
-- **Ownership**: the agent writes only inside `llm_wiki/` and saves images to `~/wiki/Attachments/`. Files in `raw/`
-  are never edited after saving. Every other vault note (journal, inbox,
-  projects, areas, resources) is a read-only source: cite it with a `[[link]]`, never edit, move, or copy it.
+- **Ownership**: the user adds sources to `raw/` (images to `raw/assets/`); files there are never edited after saving.
+  The agent writes every page under `wiki/`.
 - **Page categories**: e.g. `sources/` (one summary per source), `entities/`, `concepts/`, `analyses/` (answers filed
-  back from `wiki:search`). Each category is a folder inside `llm_wiki/`, created on first use.
+  back from `wiki:search`). Each category is a folder inside `wiki/`, created on first use.
 - **Page format**: YAML frontmatter (`type`, `sources`, `updated`). Every claim links its source; write no number, date,
   or quote the source does not contain. When sources disagree, keep both claims under a `Disputed` note citing each.
-- **Links**: filename-only `[[wikilinks]]`, per the vault convention, so page filenames must be unique across the vault.
+- **Links**: filename-only `[[wikilinks]]`, so page filenames must be unique across the wiki.
 - **index.md format**: `- [[page]] — one-line summary` under a heading per category.
 - **log.md format**: entries start `## [YYYY-MM-DD] <op> | <title>` where `<op>` is `init`, `ingest`, or `query`, so
   `grep "^## \[" log.md | tail -5` shows recent activity.
