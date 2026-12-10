@@ -39,7 +39,7 @@ The wiki is its own Obsidian vault and git repository at `~/work-wiki`, separate
 Write these sections, filled in for the domain:
 
 - **Purpose**: what the wiki tracks and for whom.
-- **Ownership**: the user adds sources to `raw/` (images to `raw/assets/`); files there are never edited after saving.
+- **Ownership**: sources are saved to `raw/` (images to `raw/assets/`) and never edited after saving.
   The agent writes every page under `wiki/`.
 - **Page categories**: e.g. `sources/` (one summary per source), `entities/`, `concepts/`, `analyses/` (answers filed
   back from `wiki:search`). Each category is a folder inside `wiki/`, created on first use.
