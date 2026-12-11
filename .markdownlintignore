@@ -9,6 +9,7 @@ plugins/core/skills/
 
 # Mirrored upstream skill bodies — kept verbatim from karpathy/llm-wiki gist
 plugins/wiki/skills/init/references/llm-wiki.md
+plugins/work-wiki/skills/init/references/llm-wiki.md
 
 # Eval prompts and grader rubrics — verbatim model inputs; rewrapping changes what was measured
 plugins/*/evals/

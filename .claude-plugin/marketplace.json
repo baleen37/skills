@@ -37,6 +37,21 @@
         "markdown"
       ],
       "version": "17.81.2"
+    },
+    {
+      "name": "work-wiki",
+      "description": "Karpathy's LLM Wiki pattern for work notes, kept in its own vault at ~/work-wiki",
+      "source": "./plugins/work-wiki",
+      "category": "development",
+      "tags": [
+        "wiki",
+        "llm-wiki",
+        "work-wiki",
+        "knowledge-base",
+        "obsidian",
+        "markdown"
+      ],
+      "version": "17.81.2"
     }
   ]
 }

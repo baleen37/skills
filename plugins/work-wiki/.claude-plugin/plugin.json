@@ -1,0 +1,19 @@
+{
+  "name": "work-wiki",
+  "version": "17.81.2",
+  "description": "Karpathy's LLM Wiki pattern for work notes, kept in its own vault at ~/work-wiki",
+  "author": {
+    "name": "baleen37",
+    "email": "git@baleen.me"
+  },
+  "license": "MIT",
+  "keywords": [
+    "wiki",
+    "llm-wiki",
+    "work-wiki",
+    "knowledge-base",
+    "obsidian",
+    "markdown"
+  ],
+  "skills": "./skills/"
+}

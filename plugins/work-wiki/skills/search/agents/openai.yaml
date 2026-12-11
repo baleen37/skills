@@ -1,0 +1,3 @@
+interface:
+  display_name: "Work Wiki Search"
+  short_description: "Answer from the work wiki with citations"
