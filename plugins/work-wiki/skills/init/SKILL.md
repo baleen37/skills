@@ -12,7 +12,8 @@ every choice below instantiates it.
 The wiki is its own Obsidian vault and git repository at `~/work-wiki`, separate from the user's personal vault.
 
 Run only inside a work repository: `git remote get-url origin` in the current directory must match
-`github.com[:/]croquiscom/`, or be the wiki's own repository `github.com[:/]baleen37/work-wiki`. Otherwise stop and
+`github.com[:/]croquiscom/`, or be the wiki's own repository `github.com[:/]baleen37/work-wiki(\.git)?$`.
+Otherwise stop and
 tell the user this skill is for croquiscom work, and that personal notes go to `wiki:init`.
 
 ## Steps
@@ -33,7 +34,8 @@ tell the user this skill is for croquiscom work, and that personal notes go to `
      wiki/log.md      # append-only timeline
    ```
 
-   Run `git init` if `~/work-wiki` is not a repository yet. Done when every path above exists.
+   If `~/work-wiki` is not a repository yet, run `git init` and set `origin` to
+   `https://github.com/baleen37/work-wiki.git`. Done when every path above exists and `origin` is set.
 
 4. **Log it.** Append `## [YYYY-MM-DD] init | <wiki title>` to `log.md`, then tell the user the next move: run
    `work-wiki:ingest` with a URL, a file, or pasted text.

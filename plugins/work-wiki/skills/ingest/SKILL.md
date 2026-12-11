@@ -8,13 +8,14 @@ description: Ingest a source into the work wiki at ~/work-wiki — summarize it,
 The wiki is the `~/work-wiki/` repository: the schema is `CLAUDE.md`, sources live in `raw/`, and pages live in `wiki/`.
 
 Run only inside a work repository: `git remote get-url origin` in the current directory must match
-`github.com[:/]croquiscom/`, or be the wiki's own repository `github.com[:/]baleen37/work-wiki`. Otherwise stop and
+`github.com[:/]croquiscom/`, or be the wiki's own repository `github.com[:/]baleen37/work-wiki(\.git)?$`.
+Otherwise stop and
 tell the user this skill is for croquiscom work, and that personal notes go to `wiki:ingest`.
 
 ## Steps
 
 1. **Open the wiki.** If `~/work-wiki/wiki/index.md` is missing, tell the user to create the wiki with
-   `work-wiki:init`. Read `~/work-wiki/CLAUDE.md`: its conventions override this skill.
+   `work-wiki:init` and stop. Read `~/work-wiki/CLAUDE.md`: its conventions override this skill.
 2. **Place the source.** A source (a URL, pasted text, a file outside the wiki) is saved as markdown into
    `~/work-wiki/raw/`, images into `~/work-wiki/raw/assets/`. A file already in `raw/` stays where it is, untouched.
    Done when the source has a path in `raw/`.
