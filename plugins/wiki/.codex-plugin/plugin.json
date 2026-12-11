@@ -1,6 +1,6 @@
 {
   "name": "wiki",
-  "version": "17.81.2",
+  "version": "17.82.0",
   "description": "Karpathy's LLM Wiki pattern: an LLM-maintained, persistent markdown knowledge base",
   "author": {
     "name": "baleen37",

@@ -22,7 +22,7 @@
         "memory",
         "context"
       ],
-      "version": "17.81.2"
+      "version": "17.82.0"
     },
     {
       "name": "wiki",
@@ -36,7 +36,7 @@
         "obsidian",
         "markdown"
       ],
-      "version": "17.81.2"
+      "version": "17.82.0"
     },
     {
       "name": "work-wiki",
@@ -51,7 +51,7 @@
         "obsidian",
         "markdown"
       ],
-      "version": "17.81.2"
+      "version": "17.82.0"
     }
   ]
 }
