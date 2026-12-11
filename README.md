@@ -52,7 +52,8 @@ bun run sync:codex
 | Plugin | Purpose |
 | --- | --- |
 | `core` | TDD, debugging, verification, review, PRs, shipping, and engineering tools (40 skills) |
-| `wiki` | Karpathy's LLM Wiki pattern for an LLM-maintained markdown knowledge base |
+| `wiki` | Karpathy's LLM Wiki pattern for an LLM-maintained markdown knowledge base, kept in `~/wiki/llm_wiki` |
+| `work-wiki` | The same pattern for work notes, kept in its own vault at `~/work-wiki` (Claude Code and Codex only) |
 
 ## Default Development Flow
 
@@ -97,7 +98,8 @@ plan documents are kept as historical records; update any in-progress plan to th
 skills/
 ├── plugins/              # Plugin sources
 │   ├── core/             # Personal workflow plugin
-│   └── wiki/             # LLM wiki plugin
+│   ├── wiki/             # Personal LLM wiki plugin
+│   └── work-wiki/        # Work LLM wiki plugin
 ├── scripts/              # Sync and utility scripts
 ├── tests/                # BATS tests
 └── CLAUDE.md             # Project guidance for AI agents

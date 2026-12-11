@@ -1,0 +1,5 @@
+interface:
+  display_name: "Work Wiki Init"
+  short_description: "Create the work wiki"
+policy:
+  allow_implicit_invocation: false

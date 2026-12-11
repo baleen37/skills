@@ -6,14 +6,14 @@
 
 skills - AI 코딩 어시스턴트 툴킷 (Claude Code, Codex)
 
-AI 보조 개발을 위한 도구들을 제공하며, Git 워크플로우 보호, 개발 워크플로우 스킬(core), LLM 위키(wiki) 등의 기능을 포함합니다.
+AI 보조 개발을 위한 도구들을 제공하며, Git 워크플로우 보호, 개발 워크플로우 스킬(core), LLM 위키(wiki, work-wiki) 등의 기능을 포함합니다.
 
 ## Key Files
 
 | File | Description |
 | ---- | ----------- |
 | `package.json` | Project dependencies and scripts (commitizen, semantic-release); `main` is the OpenCode plugin |
-| `index.js` | OpenCode plugin entrypoint registering the `core` and `wiki` skills |
+| `index.js` | OpenCode plugin entrypoint registering the `core` and `wiki` skills (`work-wiki` is left out: OpenCode skill names are flat, and its skill names collide with `wiki`) |
 | `.releaserc.js` | Semantic-release configuration synchronizing marketplace.json and all plugin versions |
 | `CLAUDE.md` | Project guidance for AI coding agents (architecture, commands, guidelines) |
 | `README.md` | Project overview and documentation |
@@ -25,7 +25,7 @@ AI 보조 개발을 위한 도구들을 제공하며, Git 워크플로우 보호
 
 | Directory | Purpose |
 | --------- | ------- |
-| `plugins/` | Plugin sources, one subdirectory per plugin (`core`, `wiki`); each holds `skills/`, `.claude-plugin/plugin.json`, and `.codex-plugin/plugin.json` (`core` also has `agents/` and `hooks/`) |
+| `plugins/` | Plugin sources, one subdirectory per plugin (`core`, `wiki`, `work-wiki`); each holds `skills/`, `.claude-plugin/plugin.json`, and `.codex-plugin/plugin.json` (`core` also has `agents/` and `hooks/`) |
 | `scripts/` | Maintenance scripts (Codex artifact sync/check, marketplace version sync, agent CLI pin updates, dispatch, harness audit) |
 | `.claude-plugin/` | Marketplace configuration (`marketplace.json`) listing all plugins |
 | `.github/` | GitHub Actions workflows and custom actions |
