@@ -28,16 +28,18 @@ tell the user this skill is for croquiscom work, and that personal notes go to `
    ```text
    ~/work-wiki/
      CLAUDE.md        # the schema: single source of truth for every wiki skill
+     index.md         # OKF bundle metadata (okf_version "0.3", title, description) and top-level list
      raw/             # immutable sources (articles, papers, transcripts, threads)
      raw/assets/      # images that belong to raw sources
      wiki/index.md    # catalog: one line per page, grouped by category
-     wiki/log.md      # append-only timeline
+     wiki/log.md      # timeline, newest date first
    ```
 
    If `~/work-wiki` is not a repository yet, run `git init` and set `origin` to
    `https://github.com/baleen37/work-wiki.git`. Done when every path above exists and `origin` is set.
 
-4. **Log it.** Append `## [YYYY-MM-DD] init | <wiki title>` to `log.md`, then tell the user the next move: run
+4. **Log it.** Start `log.md` with a `## YYYY-MM-DD` heading and `* **Initialization**: <wiki title>`, then tell the
+   user the next move: run
    `work-wiki:ingest` with a URL, a file, or pasted text.
 
 ## Default schema for `CLAUDE.md`
@@ -49,12 +51,24 @@ Write these sections, filled in for the domain:
   The agent writes every page under `wiki/`.
 - **Page categories**: e.g. `sources/` (one summary per source), `entities/`, `concepts/`, `analyses/` (answers filed
   back from `work-wiki:search`). Each category is a folder inside `wiki/`, created on first use.
-- **Page format**: YAML frontmatter, OKF-compatible: `type` (required), `resource` (the real thing the page describes: the
-  source file path or a URL; empty when none), `sources` (relative paths of source pages), `updated`. Every claim links its source; write no number, date,
-  or quote the source does not contain. When sources disagree, keep both claims under a `Disputed` note citing each.
-- **Links**: standard markdown links `[name](../concepts/page.md)`, relative to the current file, spaces as `%20` and
-  parentheses as `%28` `%29`. No `[[wikilinks]]`, so any agent or tool can follow them without Obsidian.
-- **index.md format**: `- [page](sources/page.md) — one-line summary` under a heading per category.
-- **log.md format**: entries start `## [YYYY-MM-DD] <op> | <title>` where `<op>` is `init`, `ingest`, or `query`, so
-  `grep "^## \[" log.md | tail -5` shows recent activity.
+- **Format**: the wiki is an [Open Knowledge Format (OKF) v0.3][okf] bundle whose root is `~/work-wiki`: the root
+  `index.md` carries the bundle metadata. Where this list and the spec differ, the spec wins.
+- **Page format**: YAML frontmatter with `type` (required), `description` (one sentence, reused in `index.md`),
+  `resource` (the real thing the page describes: the source file or a URL; omitted for abstract ideas), `tags`,
+  `generated: { by: "<tool>/<model>", at: "<UTC date-time>" }` (the last change in meaning), and `sources` (a list of
+  `{ id, resource, title }`). `verified: { by: "human:<id>", at }` only when the user confirms a page and gives their
+  id. Keys the spec does not define are named `x-wiki-<name>`. Every claim cites its source with a footnote whose label
+  is a `sources[].id` (`[^id]`, never `[^1]`); write no number, date, or quote the source does not contain. When
+  sources disagree, keep both claims under a `Disputed` note citing each.
+- **Links**: standard markdown links in the body, relative to the current file (`[name](../concepts/page.md)`); path
+  fields in frontmatter (`resource`, `sources[].resource`, `superseded_by`) start with `/` from the bundle root.
+  Percent-encode spaces as `%20` and parentheses as `%28` `%29`. No `[[wikilinks]]`: OKF does not treat them as links.
+- **index.md format**: `* [Title](sources/page.md) - description` under a heading per category, the description
+  copied from the page's frontmatter. Only the bundle-root `index.md` has frontmatter: `okf_version: "0.3"`, `title`,
+  and a one-sentence `description` of the bundle's scope.
+- **log.md format**: no frontmatter; `## YYYY-MM-DD` date headings, newest first; each entry is
+  `* **<Op>**: <title>` (`Initialization`, `Ingest`, `Query`, `Lint`, `Update`) with the touched pages listed under it,
+  so `grep -m3 "^## " log.md` shows recent activity.
 - **Workflows**: ingest and query preferences agreed in step 2. The user and agent revise this file as the wiki matures.
+
+[okf]: https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md

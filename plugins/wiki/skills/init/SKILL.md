@@ -24,8 +24,8 @@ wiki follows them and leaves every vault file outside `llm_wiki/` untouched, apa
    ```text
    ~/wiki/llm_wiki/
      CLAUDE.md        # the schema: single source of truth for every wiki skill
-     index.md         # catalog: one line per page, grouped by category
-     log.md           # append-only timeline
+     index.md         # OKF bundle metadata (okf_version "0.3", title, description) and the page catalog
+     log.md           # timeline, newest date first
      raw/             # immutable external sources (articles, papers, transcripts)
    ```
 
@@ -33,7 +33,8 @@ wiki follows them and leaves every vault file outside `llm_wiki/` untouched, apa
    the LLM-maintained wiki, and agents working there follow `llm_wiki/CLAUDE.md`. Done when every path above exists and
    the vault lists the folder.
 
-4. **Log it.** Append `## [YYYY-MM-DD] init | <wiki title>` to `log.md`, then tell the user the next move: run
+4. **Log it.** Start `log.md` with a `## YYYY-MM-DD` heading and `* **Initialization**: <wiki title>`, then tell the
+   user the next move: run
    `wiki:ingest` with a URL, a file, or one of their vault notes.
 
 ## Default schema for `CLAUDE.md`
@@ -46,12 +47,24 @@ Write these sections, filled in for the domain:
   projects, areas, resources) is a read-only source: cite it with a markdown link, never edit, move, or copy it.
 - **Page categories**: e.g. `sources/` (one summary per source), `entities/`, `concepts/`, `analyses/` (answers filed
   back from `wiki:search`). Each category is a folder inside `llm_wiki/`, created on first use.
-- **Page format**: YAML frontmatter, OKF-compatible: `type` (required), `resource` (the real thing the page describes: the
-  source file path or a URL; empty when none), `sources` (relative paths of source pages), `updated`. Every claim links its source; write no number, date,
-  or quote the source does not contain. When sources disagree, keep both claims under a `Disputed` note citing each.
-- **Links**: standard markdown links `[name](../concepts/page.md)`, relative to the current file, spaces as `%20` and
-  parentheses as `%28` `%29`. No `[[wikilinks]]`, so any agent or tool can follow them without Obsidian.
-- **index.md format**: `- [page](sources/page.md) — one-line summary` under a heading per category.
-- **log.md format**: entries start `## [YYYY-MM-DD] <op> | <title>` where `<op>` is `init`, `ingest`, or `query`, so
-  `grep "^## \[" log.md | tail -5` shows recent activity.
+- **Format**: the wiki is an [Open Knowledge Format (OKF) v0.3][okf] bundle whose root is `llm_wiki/`: its
+  `index.md` carries the bundle metadata. Where this list and the spec differ, the spec wins.
+- **Page format**: YAML frontmatter with `type` (required), `description` (one sentence, reused in `index.md`),
+  `resource` (the real thing the page describes: the source file or a URL; omitted for abstract ideas), `tags`,
+  `generated: { by: "<tool>/<model>", at: "<UTC date-time>" }` (the last change in meaning), and `sources` (a list of
+  `{ id, resource, title }`). `verified: { by: "human:<id>", at }` only when the user confirms a page and gives their
+  id. Keys the spec does not define are named `x-wiki-<name>`. Every claim cites its source with a footnote whose label
+  is a `sources[].id` (`[^id]`, never `[^1]`); write no number, date, or quote the source does not contain. When
+  sources disagree, keep both claims under a `Disputed` note citing each.
+- **Links**: standard markdown links in the body, relative to the current file (`[name](../concepts/page.md)`); path
+  fields in frontmatter (`resource`, `sources[].resource`, `superseded_by`) start with `/` from the bundle root.
+  Percent-encode spaces as `%20` and parentheses as `%28` `%29`. No `[[wikilinks]]`: OKF does not treat them as links.
+- **index.md format**: `* [Title](sources/page.md) - description` under a heading per category, the description
+  copied from the page's frontmatter. Only the bundle-root `index.md` has frontmatter: `okf_version: "0.3"`, `title`,
+  and a one-sentence `description` of the bundle's scope.
+- **log.md format**: no frontmatter; `## YYYY-MM-DD` date headings, newest first; each entry is
+  `* **<Op>**: <title>` (`Initialization`, `Ingest`, `Query`, `Lint`, `Update`) with the touched pages listed under it,
+  so `grep -m3 "^## " log.md` shows recent activity.
 - **Workflows**: ingest and query preferences agreed in step 2. The user and agent revise this file as the wiki matures.
+
+[okf]: https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md
