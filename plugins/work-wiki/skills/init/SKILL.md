@@ -49,10 +49,12 @@ Write these sections, filled in for the domain:
   The agent writes every page under `wiki/`.
 - **Page categories**: e.g. `sources/` (one summary per source), `entities/`, `concepts/`, `analyses/` (answers filed
   back from `work-wiki:search`). Each category is a folder inside `wiki/`, created on first use.
-- **Page format**: YAML frontmatter (`type`, `sources`, `updated`). Every claim links its source; write no number, date,
+- **Page format**: YAML frontmatter, OKF-compatible: `type` (required), `resource` (the real thing the page describes: the
+  source file path or a URL; empty when none), `sources` (relative paths of source pages), `updated`. Every claim links its source; write no number, date,
   or quote the source does not contain. When sources disagree, keep both claims under a `Disputed` note citing each.
-- **Links**: filename-only `[[wikilinks]]`, so page filenames must be unique across the wiki.
-- **index.md format**: `- [[page]] — one-line summary` under a heading per category.
+- **Links**: standard markdown links `[name](../concepts/page.md)`, relative to the current file, spaces as `%20` and
+  parentheses as `%28` `%29`. No `[[wikilinks]]`, so any agent or tool can follow them without Obsidian.
+- **index.md format**: `- [page](sources/page.md) — one-line summary` under a heading per category.
 - **log.md format**: entries start `## [YYYY-MM-DD] <op> | <title>` where `<op>` is `init`, `ingest`, or `query`, so
   `grep "^## \[" log.md | tail -5` shows recent activity.
 - **Workflows**: ingest and query preferences agreed in step 2. The user and agent revise this file as the wiki matures.
