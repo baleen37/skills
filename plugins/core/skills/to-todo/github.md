@@ -24,7 +24,7 @@ query {
      ci: .commits.nodes[0].commit.statusCheckRollup.state}]'
 ```
 
-- `{UPDATED}`: 다시 실행한 것이면 `updated:>={last_run}`(ISO 시각)을 넣어 그 뒤 바뀐 PR만 받습니다. 첫 실행이면 비웁니다.
+- `{UPDATED}`: `last_run.github`가 있으면 `updated:>={last_run.github}`(ISO 시각)을 넣어 그 뒤 바뀐 PR만 받습니다. 없으면 비웁니다.
 - 노트에 PR 링크가 없으면 `p0` 줄을 뺍니다.
 
 ## 할 일로 보는 PR
