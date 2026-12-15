@@ -9,7 +9,8 @@ disable-model-invocation: true
 The pattern is Karpathy's LLM Wiki, kept verbatim in [`references/llm-wiki.md`](references/llm-wiki.md). Read it first:
 every choice below instantiates it.
 
-The wiki is its own Obsidian vault and git repository at `~/work-wiki`, separate from the user's personal vault.
+The wiki lives in `~/work-wiki/llm_wiki/`. `~/work-wiki` is the user's work Obsidian vault and git repository, separate
+from the personal vault and laid out like it (PARA folders plus `llm_wiki/`).
 
 Run only inside a work repository: `git remote get-url origin` in the current directory must match
 `github.com[:/]croquiscom/`, or be the wiki's own repository `github.com[:/]baleen37/work-wiki(\.git)?$`.
@@ -18,7 +19,7 @@ tell the user this skill is for croquiscom work, and that personal notes go to `
 
 ## Steps
 
-1. **Check.** If `~/work-wiki/wiki/index.md` already exists, stop: the wiki is set up. Otherwise ask the user
+1. **Check.** If `~/work-wiki/llm_wiki/index.md` already exists, stop: the wiki is set up. Otherwise ask the user
    for the wiki's domain (research topic, book, team, personal).
 2. **Agree on the schema.** Propose the default schema below, adapted to the domain, and adjust it with the user: page
    categories, frontmatter fields, ingest style (one source at a time with discussion, or batch). Done when the user
@@ -26,17 +27,18 @@ tell the user this skill is for croquiscom work, and that personal notes go to `
 3. **Scaffold.** Create:
 
    ```text
-   ~/work-wiki/
+   ~/work-wiki/llm_wiki/
      CLAUDE.md        # the schema: single source of truth for every wiki skill
-     index.md         # OKF bundle metadata (okf_version "0.3", title, description) and top-level list
+     index.md         # OKF bundle metadata (okf_version "0.3", title, description) and the page catalog
+     log.md           # timeline, newest date first
      raw/             # immutable sources (articles, papers, transcripts, threads)
      raw/assets/      # images that belong to raw sources
-     wiki/index.md    # catalog: one line per page, grouped by category
-     wiki/log.md      # timeline, newest date first
    ```
 
    If `~/work-wiki` is not a repository yet, run `git init` and set `origin` to
-   `https://github.com/baleen37/work-wiki.git`. Done when every path above exists and `origin` is set.
+   `https://github.com/baleen37/work-wiki.git`. If `~/work-wiki/CLAUDE.md` lacks `llm_wiki/` in its structure list, add
+   one entry in its style: the folder is the LLM-maintained wiki, and agents working there follow `llm_wiki/CLAUDE.md`.
+   Done when every path above exists and `origin` is set.
 
 4. **Log it.** Start `log.md` with a `## YYYY-MM-DD` heading and `* **Initialization**: <wiki title>`, then tell the
    user the next move: run
@@ -48,10 +50,10 @@ Write these sections, filled in for the domain:
 
 - **Purpose**: what the wiki tracks and for whom.
 - **Ownership**: sources are saved to `raw/` (images to `raw/assets/`) and never edited after saving.
-  The agent writes every page under `wiki/`.
+  The agent writes every page under `llm_wiki/`.
 - **Page categories**: e.g. `sources/` (one summary per source), `entities/`, `concepts/`, `analyses/` (answers filed
-  back from `work-wiki:search`). Each category is a folder inside `wiki/`, created on first use.
-- **Format**: the wiki is an [Open Knowledge Format (OKF) v0.3][okf] bundle whose root is `~/work-wiki`: the root
+  back from `work-wiki:search`). Each category is a folder inside `llm_wiki/`, created on first use.
+- **Format**: the wiki is an [Open Knowledge Format (OKF) v0.3][okf] bundle whose root is `~/work-wiki/llm_wiki`: its
   `index.md` carries the bundle metadata. Where this list and the spec differ, the spec wins.
 - **Page format**: YAML frontmatter with `type` (required), `description` (one sentence, reused in `index.md`),
   `resource` (the real thing the page describes: the source file or a URL; omitted for abstract ideas), `tags`,

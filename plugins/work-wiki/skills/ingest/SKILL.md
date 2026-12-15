@@ -5,7 +5,8 @@ description: Ingest a source into the work wiki at ~/work-wiki — summarize it,
 
 # Ingest a source
 
-The wiki is the `~/work-wiki/` repository: the schema is `CLAUDE.md`, sources live in `raw/`, and pages live in `wiki/`.
+The wiki is `~/work-wiki/llm_wiki/`, inside the `~/work-wiki` vault and repository: the schema is `llm_wiki/CLAUDE.md`,
+sources live in its `raw/` folder, and pages live in its category folders.
 
 Run only inside a work repository: `git remote get-url origin` in the current directory must match
 `github.com[:/]croquiscom/`, or be the wiki's own repository `github.com[:/]baleen37/work-wiki(\.git)?$`.
@@ -14,10 +15,10 @@ tell the user this skill is for croquiscom work, and that personal notes go to `
 
 ## Steps
 
-1. **Open the wiki.** If `~/work-wiki/wiki/index.md` is missing, tell the user to create the wiki with
-   `work-wiki:init` and stop. Read `~/work-wiki/CLAUDE.md`: its conventions override this skill.
+1. **Open the wiki.** If `~/work-wiki/llm_wiki/index.md` is missing, tell the user to create the wiki with
+   `work-wiki:init` and stop. Read `~/work-wiki/llm_wiki/CLAUDE.md`: its conventions override this skill.
 2. **Place the source.** A source (a URL, pasted text, a file outside the wiki) is saved as markdown into
-   `~/work-wiki/raw/`, images into `~/work-wiki/raw/assets/`. A file already in `raw/` stays where it is, untouched.
+   `~/work-wiki/llm_wiki/raw/`, images into `~/work-wiki/llm_wiki/raw/assets/`. A file already in `raw/` stays where it is, untouched.
    Done when the source has a path in `raw/`.
 3. **Read and discuss.** Read the source in full (text first, then any referenced images). Share the key takeaways with
    the user and ask what to emphasize, unless the schema sets batch ingest.
@@ -35,7 +36,7 @@ tell the user this skill is for croquiscom work, and that personal notes go to `
    In `log.md`, under today's `## YYYY-MM-DD` heading (create it at the top if missing), add
    `* **Ingest**: <source title>` above that day's earlier entries, with the touched pages listed under it. Report
    that list to the user.
-7. **Validate.** If the `okf-generate` skill is installed, run its `scripts/validate.py ~/work-wiki` and fix
+7. **Validate.** If the `okf-generate` skill is installed, run its `scripts/validate.py ~/work-wiki/llm_wiki` and fix
    every error. `W120` on `raw/` files and on docs such as `CLAUDE.md` is expected. Otherwise check by hand: no
    frontmatter in `log.md` or in an `index.md` below the root, date headings in `YYYY-MM-DD` form, and every footnote
    label matching a `sources[].id`.

@@ -5,7 +5,8 @@ description: Answer a question from the work wiki at ~/work-wiki with citations 
 
 # Search the wiki
 
-The wiki is the `~/work-wiki/` repository: the schema is `CLAUDE.md`, and pages live in `wiki/`.
+The wiki is `~/work-wiki/llm_wiki/`, inside the `~/work-wiki` vault and repository: the schema is `llm_wiki/CLAUDE.md`,
+and pages live in its category folders.
 
 Run only inside a work repository: `git remote get-url origin` in the current directory must match
 `github.com[:/]croquiscom/`, or be the wiki's own repository `github.com[:/]baleen37/work-wiki(\.git)?$`.
@@ -14,8 +15,8 @@ tell the user this skill is for croquiscom work, and that personal notes go to `
 
 ## Steps
 
-1. **Open the wiki.** If `~/work-wiki/wiki/index.md` is missing, tell the user to create the wiki with
-   `work-wiki:init` and stop. Read `~/work-wiki/CLAUDE.md`: its conventions override this skill.
+1. **Open the wiki.** If `~/work-wiki/llm_wiki/index.md` is missing, tell the user to create the wiki with
+   `work-wiki:init` and stop. Read `~/work-wiki/llm_wiki/CLAUDE.md`: its conventions override this skill.
 2. **Locate pages.** Read `index.md` and pick the candidate pages; grep the wiki folder for terms the index misses. If
    the schema names a search tool (e.g. `qmd`), use it.
 3. **Read and follow links.** Read each candidate, following markdown links one hop where they bear on the question,
