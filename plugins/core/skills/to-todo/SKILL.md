@@ -44,7 +44,7 @@ disable-model-invocation: true
 
 ### 1. 조회 기간과 도구
 
-실행 기록은 `~/.skills/to-todo/YYYY-MM-DD.json`(오늘 날짜)에 둡니다.
+실행 기록은 `~/.cache/to-todo/YYYY-MM-DD.json`(오늘 날짜)에 둡니다.
 
 ```json
 {"last_run": "2026-12-15T10:30:00+09:00", "seen": ["{이미 판단한 Slack·Notion 링크}"]}
