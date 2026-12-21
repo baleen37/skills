@@ -1,6 +1,6 @@
 {
   "name": "work-wiki",
-  "version": "17.87.2",
+  "version": "17.87.3",
   "description": "Karpathy's LLM Wiki pattern for work notes, kept in its own vault at ~/work-wiki",
   "author": {
     "name": "baleen37",
