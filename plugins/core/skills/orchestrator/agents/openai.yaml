@@ -1,0 +1,3 @@
+interface:
+  display_name: "Orchestrator"
+  short_description: "Lead a team of subagents on one task"

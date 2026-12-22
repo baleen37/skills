@@ -90,7 +90,7 @@ Off the main flow entirely.
 - **`core:wait-what`** is the corrective for a message that didn't land. Use it mid-conversation, inside any other skill, and the agent re-pitches what it just said with the context you were missing, in plain English, using the `GLOSSARY.md` vocabulary. It works after the fact; `core:grill-with-docs` is the upfront cure, because a shared language agreed early is what stops the jargon arriving at all.
 - **`core:learn`**: learn a concept over multiple sessions, in a stateful workspace under `~/.skills/learn/<topic>/`.
 - **`core:writing-for-agents`** is the reference for writing documents agents consume: skills, AGENTS.md, pointed-at docs.
-- **Local additions**: `core:verify` and `core:e2e-scenario-testing` exercise real behaviour; `core:simplify` applies quality cleanups; `core:ship` handles a requested release or deployment; `core:build-eval` and `core:hillclimb` measure and improve LLM apps; `core:browser`, `core:competitive-agents`, and `core:to-rfcs` cover browser work, competing designs, and technical decision docs.
+- **Local additions**: `core:verify` and `core:e2e-scenario-testing` exercise real behaviour; `core:simplify` applies quality cleanups; `core:ship` handles a requested release or deployment; `core:build-eval` and `core:hillclimb` measure and improve LLM apps; `core:browser`, `core:competitive-agents`, `core:orchestrator`, and `core:to-rfcs` cover browser work, competing designs, agent teams, and technical decision docs.
 
 ## Precondition
 

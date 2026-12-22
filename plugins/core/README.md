@@ -28,6 +28,7 @@ deployment, and independent engineering tools.
 | Session continuity | `handoff` carries context; `retro` improves the environment |
 | Learning and interfaces | `learn` (workspace: `~/.skills/learn/<topic>/`), `browser`, `wizard` |
 | Design alternatives | `competitive-agents` |
+| Agent teams | `orchestrator` leads native subagents that share one task |
 | LLM app evals | `build-eval` builds a trusted eval; `hillclimb` improves the app against it |
 
 ## Agents and hooks
