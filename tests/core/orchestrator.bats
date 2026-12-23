@@ -2,7 +2,7 @@
 
 load ../helpers/bats_helper
 
-SCRIPT="${BATS_TEST_DIRNAME}/../../plugins/core/skills/orchestra/scripts/orchestra.ts"
+SCRIPT="${BATS_TEST_DIRNAME}/../../plugins/core/skills/orchestrator/scripts/codex.ts"
 
 setup() {
     ensure_jq
@@ -25,7 +25,7 @@ while [ $# -gt 0 ]; do
 done
 if [ "$FAKE_MODE" = reject ]; then
     echo '{"type":"thread.started","thread_id":"th-bad"}'
-    echo '{"type":"error","message":"The gpt-6.2-sol model is not supported"}'
+    echo '{"type":"error","message":"The model is not supported"}'
     exit 1
 fi
 if [ "$FAKE_MODE" = hang ]; then
@@ -52,27 +52,27 @@ EOF
     export PATH="$BATS_TEST_TMPDIR/bin:$PATH"
 }
 
-@test "orchestra: new task prints status line and result, records thread" {
+@test "orchestrator codex: new task prints status line and result, records thread" {
     run bun "$SCRIPT" T1 <<< "fix it"
 
     [ "$status" -eq 0 ]
-    [[ "${lines[0]}" == "T1 done thread=th-1 model=gpt-6.2-sol effort=low time="*"s tokens=120kin/1kout" ]]
+    [[ "${lines[0]}" == "T1 done thread=th-1 model=default effort=low time="*"s tokens=120kin/1kout" ]]
     [ "$(echo "${lines[1]}" | jq -r .summary)" = "did it" ]
     [ "$(cat "$(work)/T1.thread")" = "th-1" ]
-    grep -q -- "-m gpt-6.2-sol -c model_reasoning_effort=low --json --dangerously-bypass-approvals-and-sandbox" "$FAKE_ARGS"
+    grep -q -- "^exec -c model_reasoning_effort=low --json --dangerously-bypass-approvals-and-sandbox" "$FAKE_ARGS"
     grep -q "run the done-when command" "$FAKE_PROMPT"
 }
 
-@test "orchestra: reusing a task id resumes its thread with the given effort" {
+@test "orchestrator codex: reusing a task id resumes its thread with the given effort" {
     bun "$SCRIPT" T1 <<< "fix it"
     run bun "$SCRIPT" T1 --effort medium <<< "also this"
 
     [ "$status" -eq 0 ]
-    grep -q "^exec resume th-1 -m gpt-6.2-sol -c model_reasoning_effort=medium" "$FAKE_ARGS"
-    [[ "${lines[0]}" == "T1 done thread=th-1 model=gpt-6.2-sol effort=medium "* ]]
+    grep -q "^exec resume th-1 -c model_reasoning_effort=medium" "$FAKE_ARGS"
+    [[ "${lines[0]}" == "T1 done thread=th-1 model=default effort=medium "* ]]
 }
 
-@test "orchestra: failure exits 1 with errors and log tail, no stale result" {
+@test "orchestrator codex: failure exits 1 with errors and log tail, no stale result" {
     bun "$SCRIPT" T1 <<< "fix it"
     FAKE_MODE=fail run bun "$SCRIPT" T1 <<< "again"
 
@@ -83,7 +83,7 @@ EOF
     [[ "$output" != *"did it"* ]]
 }
 
-@test "orchestra: status shows the latest line per task, clean removes the work dir" {
+@test "orchestrator codex: status shows the latest line per task, clean removes the work dir" {
     bun "$SCRIPT" T1 <<< "fix it"
     bun "$SCRIPT" T2 <<< "other"
     bun "$SCRIPT" T1 <<< "again"
@@ -97,13 +97,13 @@ EOF
     [ ! -e "$(work)" ]
 }
 
-@test "orchestra: rejects an empty prompt" {
+@test "orchestrator codex: rejects an empty prompt" {
     run bun "$SCRIPT" T1 < /dev/null
     [ "$status" -eq 2 ]
     [[ "$output" == *"prompt is empty"* ]]
 }
 
-@test "orchestra: lists files the worker created, which diff --stat skips" {
+@test "orchestrator codex: lists files the worker created, which diff --stat skips" {
     echo 'x' > a.ts
     run bun "$SCRIPT" T1 <<< "fix it"
 
@@ -111,14 +111,14 @@ EOF
     [[ "$output" == *" new: a.ts"* ]]
 }
 
-@test "orchestra: a failed run is never reported done, even if the result says done" {
+@test "orchestrator codex: a failed run is never reported done, even if the result says done" {
     FAKE_MODE=lie run bun "$SCRIPT" T1 <<< "fix it"
 
     [ "$status" -eq 1 ]
     [[ "${lines[0]}" == "T1 failed "* ]]
 }
 
-@test "orchestra: a hung worker times out and is reported failed" {
+@test "orchestrator codex: a hung worker times out and is reported failed" {
     FAKE_MODE=hang ORCHESTRA_TIMEOUT_MS=500 run bun "$SCRIPT" T1 <<< "fix it"
 
     [ "$status" -eq 1 ]
@@ -126,19 +126,35 @@ EOF
     [[ "$output" == *"ETIMEDOUT"* ]]
 }
 
-@test "orchestra: a rejected model fails at once and records no thread for a new task" {
+@test "orchestrator codex: a rejected model fails at once and records no thread for a new task" {
     FAKE_MODE=reject run bun "$SCRIPT" T1 <<< "fix it"
 
     [ "$status" -eq 1 ]
-    [[ "${lines[0]}" == "T1 failed thread=th-bad model=gpt-6.2-sol "* ]]
-    [[ "$output" == *"error: The gpt-6.2-sol model is not supported"* ]]
+    [[ "${lines[0]}" == "T1 failed thread=th-bad model=default "* ]]
+    [[ "$output" == *"error: The model is not supported"* ]]
     [ ! -e "$(work)/T1.thread" ]
 }
 
-@test "orchestra: a failed run keeps the teammate's working thread" {
+@test "orchestrator codex: a failed run keeps the teammate's working thread" {
     bun "$SCRIPT" T1 <<< "fix it"
     FAKE_MODE=reject run bun "$SCRIPT" T1 <<< "again"
 
     [ "$status" -eq 1 ]
     [ "$(cat "$(work)/T1.thread")" = "th-1" ]
+}
+
+@test "orchestrator codex: asks the worker for messages to teammates" {
+    run bun "$SCRIPT" T1 <<< "fix it"
+
+    [ "$status" -eq 0 ]
+    jq -e '.required | index("messages")' "$(work)/T1.schema.json"
+    grep -q "messages: one entry per teammate" "$FAKE_PROMPT"
+}
+
+@test "orchestrator codex: --model is passed to codex and shown in the status line" {
+    run bun "$SCRIPT" T1 --model some-model <<< "fix it"
+
+    [ "$status" -eq 0 ]
+    grep -q "^exec -m some-model -c model_reasoning_effort=low" "$FAKE_ARGS"
+    [[ "${lines[0]}" == "T1 done thread=th-1 model=some-model effort=low "* ]]
 }
