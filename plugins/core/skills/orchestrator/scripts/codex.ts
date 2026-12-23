@@ -15,19 +15,29 @@ import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 
 const USAGE = `usage:
-  bun orchestra.ts <task-id> [--effort low|medium|high|xhigh] [--model M] < prompt
-  bun orchestra.ts status
-  bun orchestra.ts clean`;
+  bun codex.ts <task-id> [--effort low|medium|high|xhigh] [--model M] < prompt
+  bun codex.ts status
+  bun codex.ts clean`;
 
 const SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["status", "summary", "files_touched", "blockers"],
+  required: ["status", "summary", "files_touched", "blockers", "messages"],
   properties: {
     status: { type: "string", enum: ["done", "partial", "failed"] },
     summary: { type: "string", maxLength: 300 },
     files_touched: { type: "array", items: { type: "string" } },
     blockers: { type: "array", items: { type: "string" } },
+    // Codex workers cannot message each other, so the lead relays these.
+    messages: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["to", "body"],
+        properties: { to: { type: "string" }, body: { type: "string", maxLength: 300 } },
+      },
+    },
   },
 };
 
@@ -37,7 +47,8 @@ const FOOTER = `
 Before you finish:
 - Stay inside the stated scope. A read-only task edits nothing.
 - If you changed code: run the done-when command yourself, fix any failure, and add tests for edge cases you handle beyond the given examples.
-- summary: what changed and how you verified it, under 300 characters.`;
+- summary: what changed and how you verified it, under 300 characters.
+- messages: one entry per teammate (or "lead") who must know something you found; the lead delivers them. Empty if none.`;
 
 function fail(message: string): never {
   console.error(message);
@@ -103,7 +114,7 @@ if (!/^[A-Za-z0-9_-]+$/.test(id)) fail(`invalid task id: ${id}\n${USAGE}`);
 
 const TIMEOUT_MS = Number(process.env.ORCHESTRA_TIMEOUT_MS) || 30 * 60 * 1000;
 let effort = "low";
-let model = "gpt-6.2-sol";
+let model = ""; // empty: Codex uses its own configured default
 for (let i = 1; i < args.length; i += 2) {
   if (args[i] === "--effort" && args[i + 1]) effort = args[i + 1];
   else if (args[i] === "--model" && args[i + 1]) model = args[i + 1];
@@ -126,7 +137,7 @@ const thread = existsSync(threadFile) ? readFileSync(threadFile, "utf8").trim() 
 const codexArgs = [
   "exec",
   ...(thread ? ["resume", thread] : []),
-  "-m", model,
+  ...(model ? ["-m", model] : []),
   "-c", `model_reasoning_effort=${effort}`,
   "--json",
   "--dangerously-bypass-approvals-and-sandbox",
@@ -181,7 +192,7 @@ appendFileSync(join(dir, "state.md"), `${id} | ${threadId} | ${state} | ${summar
 const kilo = (n?: number) => `${Math.round((n ?? 0) / 1000)}k`;
 const secs = Math.round((Date.now() - startedAt) / 1000);
 console.log(
-  `${id} ${state} thread=${threadId} model=${model} effort=${effort} time=${secs}s ` +
+  `${id} ${state} thread=${threadId} model=${model || "default"} effort=${effort} time=${secs}s ` +
     `tokens=${kilo(usage?.input_tokens)}in/${kilo(usage?.output_tokens)}out`,
 );
 if (parsed) console.log(JSON.stringify(parsed));
