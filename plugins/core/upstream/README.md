@@ -6,7 +6,7 @@ instructions. Upstream URLs and license notices remain unchanged.
 
 | Source | Snapshot | Preserved notices |
 | --- | --- | --- |
-| [mattpocock/skills](https://github.com/mattpocock/skills/tree/6f7f783) | `6f7f783` (2026-11-25) | [README](mattpocock-skills/README.md), [metadata](mattpocock-skills/metadata.json), [MIT license](mattpocock-skills/LICENSE) |
+| [mattpocock/skills](https://github.com/mattpocock/skills/tree/558baad) | `558baad` (2026-12-28) | [README](mattpocock-skills/README.md), [metadata](mattpocock-skills/metadata.json), [MIT license](mattpocock-skills/LICENSE) |
 
 ## Local adaptations
 
