@@ -36,9 +36,11 @@ Run `git diff @{upstream}...HEAD` (or `git diff main...HEAD` / `git diff HEAD~1`
 if there's no upstream) to get the unified diff under review. If there are
 uncommitted changes, or the range diff is empty, also run `git diff HEAD` and
 include the working-tree changes in scope — the review often runs before the
-commit. If a PR number, branch name, or file path was passed as an argument,
-review that target instead (`gh pr diff <n>` for a PR). Treat this diff as the
-review scope.
+commit. `git diff` omits untracked files, so list them with
+`git ls-files --others --exclude-standard` and read each one as added code.
+If a PR number, branch name, or file path was passed as an argument, review
+that target instead (`gh pr diff <n>` for a PR). Treat this diff as the review
+scope.
 
 ## Phase 1 — Review
 
@@ -138,7 +140,7 @@ After producing the findings list:
   `gh api repos/{owner}/{repo}/pulls/{pr}/comments`. If neither works, print the
   findings instead.
 - **GitLab MR target** — post the findings as one general MR note via
-  `glab mr note <iid> -m "<body>"` (every finding with its file:line, the issue,
+  `glab mr note create <iid> --resolvable=false -m "<body>"` (every finding with its file:line, the issue,
   and the suggested fix). Line-anchored threads need
   `glab api projects/:id/merge_requests/:iid/discussions`; only do that if the
   user asks. If glab is not available, print the findings instead.

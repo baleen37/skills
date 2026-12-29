@@ -10,7 +10,7 @@ You don't remember every skill, so ask.
 
 Before stating what a skill does or recommending a step be skipped, read that skill's SKILL.md: the summaries here are for orientation only.
 
-A **flow** is a path through the skills. Most paths run along one **main flow**, and two **on-ramps** merge onto it. Everything else is standalone, or a vocabulary layer that runs underneath.
+A **flow** is a path through the skills. Most paths run along one **main flow**, and three **on-ramps** merge onto it. Everything else is standalone, or a vocabulary layer that runs underneath.
 
 ## The main flow: idea → ship
 
@@ -23,7 +23,7 @@ The route most work travels. You have an idea and want it built.
    - **`core:handoff`** back what you learned, and reference it from the original idea thread.
 3. **Branch: is this a multi-session build?**
    - **Yes** → **`core:to-spec`** (turn the thread into a spec), then **`core:to-tickets`** to split it into tracer-bullet tickets, each declaring its **blocking edges**. Then work the tickets:
-     - **`core:implement`** per ticket, **`/clear`ing context between each one**. On a local tracker that's one file per ticket under `.scratch/<feature>/issues/`, worked blockers-first by hand; on a real tracker the edges become native blocking links, so any ticket whose blockers are done can be grabbed. Each ticket is self-contained, so the last one's context is disposable.
+     - **`core:implement`** per ticket, **`/clear`ing context between each one**. On a local tracker that's one file per ticket under `.scratch/<feature>/issues/`, worked blockers-first by hand; on a real tracker the edges become native blocking links, so any ticket whose blockers are done can be grabbed. Each run needs only its ticket and the spec, so the last one's context is disposable.
    - **No** → **`core:implement`** right here, in the same context window.
 
    Either way, the code gets built by driving **`core:tdd`** (one red-green slice at a time) and closes out with **`core:code-review`**, a single careful pass for correctness bugs plus reuse, simplification, efficiency and conventions cleanups. `core:implement` runs both per ticket. Reach for **`core:tdd`** on its own when you just want to build a concrete behaviour test-first without a full spec, and **`core:code-review`** on its own whenever you want to review a branch or PR against a fixed point.
@@ -34,7 +34,7 @@ The route most work travels. You have an idea and want it built.
 
 ### Context hygiene
 
-Keep steps 1–3 in **one unbroken context window** (don't compact or clear until after `core:to-tickets`) so the grilling, spec, and tickets all build on the same thinking. Each `core:implement` then starts fresh, working from the ticket. Run `core:retro` in the session it's looking back on, before you clear; after clearing, point it at that session's log instead.
+Keep steps 1–3 in **one unbroken context window** (don't compact or clear until after `core:to-tickets`) so the grilling, spec, and tickets all build on the same thinking. Each `core:implement` then starts fresh, working from the ticket and its spec. Run `core:retro` in the session it's looking back on, before you clear; after clearing, point it at that session's log instead.
 
 The limit on this is the **[smart zone](https://www.aihero.dev/ai-coding-dictionary/smart-zone)**: the window (~150k tokens on state-of-the-art models) within which the model still reasons sharply. If a session approaches it before `core:to-tickets`, don't push on degraded; `/compact` at the nearest phase boundary and carry on (see Phase boundaries).
 
